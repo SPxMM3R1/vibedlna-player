@@ -1,12 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Sala de proyección · paleta de la casa VibeDLNA -->
+    <color name="room">#0D0F0E</color>
+    <color name="surface">#151816</color>
+    <color name="surface_2">#1B1F1C</color>
+    <color name="surface_3">#242923</color>
+    <color name="ink">#EDEEE7</color>
+    <color name="ink_2">#C8CDC4</color>
+    <color name="ink_3">#9DA59B</color>
+    <color name="ink_4">#7C857C</color>
+    <color name="line">#2B312C</color>
+    <color name="line_strong">#3B443D</color>
+    <color name="signal">#FF5C35</color>
+    <color name="signal_hi">#FF8564</color>
+    <color name="signal_ink">#180C07</color>
+    <color name="link">#86E0A8</color>
+    <color name="warning">#F2B84B</color>
+    <color name="danger">#FF6B5E</color>
+
+    <!-- Alias heredados; los recursos antiguos los siguen referenciando. -->
     <color name="black">#000000</color>
-    <color name="panel">#E50A1114</color>
-    <color name="cyan">#00B8E6</color>
-    <color name="green">#00D66B</color>
-    <color name="amber">#FFB020</color>
-    <color name="red">#FF5252</color>
-    <color name="white">#FFFFFF</color>
-    <color name="muted">#B8C4C9</color>
-    <color name="cyan_now">#00B8D9</color>
+    <color name="panel">#E6151816</color>
+    <color name="cyan">#FF5C35</color>
+    <color name="green">#86E0A8</color>
+    <color name="amber">#F2B84B</color>
+    <color name="red">#FF6B5E</color>
+    <color name="white">#EDEEE7</color>
+    <color name="muted">#9DA59B</color>
+    <color name="cyan_now">#FF5C35</color>
 </resources>

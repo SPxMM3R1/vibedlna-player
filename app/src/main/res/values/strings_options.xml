@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pantalla Opciones · «Sala de proyección». Las filas y sus valores viven en OptionsModel. -->
+    <string name="options_title">OPCIONES</string>
+    <string name="options_subtitle">Lo que ves en la biblioteca y cómo recuerda el Player dónde quedaste.</string>
+    <string name="options_footnote">Los cambios se guardan solos en la TV.</string>
+    <string name="options_hint_move">Mover</string>
+    <string name="options_hint_tabs">Cambiar pestaña</string>
+    <string name="options_hint_ok">Cambiar / activar</string>
+    <string name="options_hint_back">Volver</string>
+
+    <!-- Panel lateral: Biblioteca -->
+    <string name="options_aside_library">En la biblioteca</string>
+    <string name="options_aside_visible">videos visibles</string>
+    <string name="options_aside_hidden">ocultos por códec</string>
+    <string name="options_aside_library_note">El orden y el filtro se aplican al instante sobre la carpeta abierta; no hace falta volver a leer el servidor.</string>
+    <string name="options_aside_library_unknown">Los recuentos se calculan sobre la carpeta abierta; el orden y el filtro se aplican al instante, sin volver a leer el servidor.</string>
+    <string name="options_aside_counts_unknown">Recuento no disponible</string>
+    <string name="options_aside_order">Orden actual</string>
+    <string name="options_aside_folders">Carpetas</string>
+    <string name="options_aside_folders_value">Por nombre</string>
+    <string name="options_aside_thumbs">Miniaturas</string>
+
+    <!-- Panel lateral: Reproducción -->
+    <string name="options_aside_progress">Avance guardado</string>
+    <string name="options_aside_progress_note">El Player recuerda el punto de cada video %1$s. Si vuelves a abrirlo antes de que expire, aparece la pantalla para reanudar.</string>
+    <string name="options_aside_sample_caption">Ejemplo ilustrativo · no es un video real de tu biblioteca.</string>
+    <string name="options_aside_progress_saved">El avance se guarda cada 10 s y al pausar. Al terminar el video se borra.</string>
+
+    <!-- Panel lateral: Servidores -->
+    <string name="options_aside_link">Enlace actual</string>
+    <string name="options_aside_link_live">Enlace activo · DLNA local</string>
+    <string name="options_aside_link_offline">Sin emisora al aire</string>
+    <string name="options_aside_path_description">Ruta de la señal: PC, VibeDLNA y TV</string>
+    <string name="options_aside_address">Dirección</string>
+    <string name="options_aside_address_unknown">No disponible</string>
+    <string name="options_aside_identity">Identidad</string>
+    <string name="options_aside_identity_value">UDN persistente</string>
+    <string name="options_aside_link_note">La TV reconoce al servidor por su UDN, no por su nombre. Cambiar la IP o el puerto no invalida las miniaturas ni el avance.</string>
+
+    <!-- Panel lateral: Acerca de -->
+    <string name="options_aside_about">Acerca de</string>
+    <string name="options_aside_about_big">Player %1$s</string>
+    <string name="options_aside_about_note">App nativa para Android TV: descubre emisoras DLNA de tu red y reproduce sus videos.</string>
+    <string name="options_aside_brand">Marca</string>
+    <string name="options_aside_brand_value">Emisora · Sala de proyección</string>
+    <string name="options_aside_target">Destino</string>
+    <string name="options_aside_target_value">Android TV 16:9 · 1080p</string>
+
+    <!-- Diálogo de borrar miniaturas -->
+    <string name="clear_thumbnails_title">¿Borrar miniaturas guardadas?</string>
+    <string name="clear_thumbnails_default_message">El servidor las volverá a enviar cuando abras las carpetas; no se toca ninguna miniatura del PC.</string>
+    <string name="clear_thumbnails_confirm">Borrar miniaturas</string>
+
+    <!-- Diálogo de actualización -->
+    <string name="update_overline_available">Actualización disponible</string>
+    <string name="update_install_label">Instalar actualización</string>
+    <string name="update_up_to_date">Estás al día · VibeDLNA Player %1$s es la última versión.</string>
+</resources>

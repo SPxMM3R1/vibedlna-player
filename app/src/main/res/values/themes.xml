@@ -5,9 +5,9 @@
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>
-        <item name="android:navigationBarColor">@color/black</item>
-        <item name="android:colorAccent">@color/cyan</item>
-        <item name="android:windowBackground">@color/black</item>
+        <item name="android:navigationBarColor">@color/room</item>
+        <item name="android:colorAccent">@color/signal</item>
+        <item name="android:windowBackground">@color/room</item>
     </style>
 
     <style name="OptionRow" parent="@android:style/Widget.Material.Button.Borderless">

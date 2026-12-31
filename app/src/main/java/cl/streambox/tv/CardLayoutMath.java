@@ -1,47 +1,51 @@
 package cl.streambox.tv;
 
 /**
- * Geometría de la grilla de videos de la Biblioteca (mockup 4 × 3, 1280 × 720 dp): 4 columnas de
- * tarjetas de 228 dp, 24 dp entre columnas, y 3 filas completas bajo el encabezado. Todas las
- * medidas son dp del diseño; {@link TvUi#dp} las escala.
+ * Geometría de la grilla de videos de la Biblioteca «Sala de proyección» (4 × 3, base 1280 × 720 dp):
+ * 4 columnas de tarjetas de 231 dp, 12 dp entre columnas y 3 filas completas entre el héroe y la
+ * HintBar. Todas las medidas son dp del diseño; {@link TvUi#dp} las escala.
  *
- * <p>Las tarjetas empiezan en x = 248 (la grilla es algo más ancha, con un margen de
- * {@link #GRID_SIDE_PAD_DP} a cada lado, para que la tarjeta con foco crezca sin cortarse). El alto
- * de la grilla es exactamente el de tres filas con su padding superior: la cuarta fila queda fuera.
+ * <p>La grilla arranca en x = 280 dp (margen 35 + rail 217 + gap 28) y su vista en x = 271 dp, con un
+ * margen de {@link #GRID_SIDE_PAD_DP} a cada lado para que la tarjeta con foco crezca sin cortarse.
+ * La vista mide 978 dp de ancho y 538 dp de alto: empieza en y = 147 dp y termina en y = 685 dp,
+ * justo encima de la HintBar (33 dp), con la tercera fila completa y la cuarta fuera.
  *
  * <p>RecyclerView reparte el ancho en celdas iguales; los márgenes de cada celda llevan la
  * tarjeta a su posición exacta, con paso de columna (tarjeta más separación).
  */
 final class CardLayoutMath {
     static final int GRID_COLUMNS = 4;
-    static final int CARD_WIDTH_DP = 228;
-    static final int COLUMN_GAP_DP = 24;
-    /** Ancho de las tarjetas más su separación: 4 × 228 + 3 × 24. */
+    static final int CARD_WIDTH_DP = 231;
+    static final int COLUMN_GAP_DP = 12;
+    /** Ancho de las tarjetas más su separación: 4 × 231 + 3 × 12 = 960 dp. */
     static final int GRID_WIDTH_DP = GRID_COLUMNS * CARD_WIDTH_DP + (GRID_COLUMNS - 1) * COLUMN_GAP_DP;
 
-    /** Miniatura 16:9 de la tarjeta: 228 × 9 / 16, redondeado. */
+    /** Miniatura 16:9 de la tarjeta: 231 × 9 / 16, redondeado (130 dp). */
     static final int THUMB_HEIGHT_DP = thumbnailHeight(CARD_WIDTH_DP);
-    /** Nombre bajo la miniatura: 7 dp de separación y una línea de 15 dp (12,5 sp). */
-    static final int NAME_TOP_DP = 7;
-    static final int NAME_LINE_DP = 15;
-    /** Tamaño bajo el nombre: 1 dp de separación y una línea de 12 dp (10 sp). */
+    /** Nombre bajo la miniatura: 5 dp de separación y una línea de 20 dp (16,7 sp). */
+    static final int NAME_TOP_DP = 5;
+    static final int NAME_LINE_DP = 20;
+    /** Año y tamaño bajo el nombre: 1 dp de separación y una línea de 14 dp (10,3 sp mono). */
     static final int SIZE_TOP_DP = 1;
-    static final int SIZE_LINE_DP = 12;
-    /** Tarjeta completa: miniatura, nombre y tamaño. */
+    static final int SIZE_LINE_DP = 14;
+    /** Tarjeta completa: miniatura, nombre y meta. */
     static final int CARD_HEIGHT_DP = THUMB_HEIGHT_DP + NAME_TOP_DP + NAME_LINE_DP + SIZE_TOP_DP + SIZE_LINE_DP;
     /** Separación entre filas (de la tarjeta de arriba a la de abajo). */
-    static final int ROW_GAP_DP = 14;
+    static final int ROW_GAP_DP = 7;
     /** Paso de una fila a la siguiente. */
     static final int ROW_STRIDE_DP = CARD_HEIGHT_DP + ROW_GAP_DP;
 
-    /** La biblioteca: la grilla empieza en x = 248 y y = 168; la pantalla mide 720 dp de alto. */
-    static final int GRID_LEFT_DP = 248;
-    static final int GRID_TOP_DP = 168;
+    /** La grilla empieza en x = 280 dp (rail 217 + gap 28 + margen 35) e y = 147 dp. */
+    static final int GRID_LEFT_DP = 280;
+    static final int GRID_TOP_DP = 147;
     static final int SCREEN_HEIGHT_DP = 720;
-    /** Margen lateral de la grilla y margen superior, para la tarjeta con foco (crece 6 %, sube 4 dp). */
-    static final int GRID_SIDE_PAD_DP = 12;
-    static final int GRID_TOP_PAD_DP = 12;
-    /** Filas completas que caben: se ven las tres, con nombre y tamaño. */
+    /** Alturas del chasis ({@link TvChrome#TOPBAR_HEIGHT_DP} y {@link TvChrome#HINTBAR_HEIGHT_DP}). */
+    static final int TOPBAR_HEIGHT_DP = 56;
+    static final int HINTBAR_HEIGHT_DP = 33;
+    /** Margen lateral y superior de la grilla para la tarjeta con foco (crece 3,5 %, sube 2 dp). */
+    static final int GRID_SIDE_PAD_DP = 9;
+    static final int GRID_TOP_PAD_DP = 7;
+    /** Filas completas que caben: se ven las tres. */
     static final int VISIBLE_ROWS = 3;
 
     /** Ancho de la vista de la grilla: el de las tarjetas más el margen a cada lado. */
@@ -82,5 +86,10 @@ final class CardLayoutMath {
     /** Columna (0 a 3) de la posición {@code index} de la grilla, que llena fila a fila. */
     static int columnOf(int index) {
         return index % GRID_COLUMNS;
+    }
+
+    /** True si {@code index} (0, 4, 8…) ocupa la primera columna de la grilla. */
+    static boolean isFirstColumn(int index) {
+        return index >= 0 && columnOf(index) == 0;
     }
 }

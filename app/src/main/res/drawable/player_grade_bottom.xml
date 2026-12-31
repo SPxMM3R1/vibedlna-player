@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Velo inferior: de transparente a casi negro para que el OSD se lea sobre cualquier imagen. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="#F2040605"
+        android:startColor="#00040605"
+        android:type="linear" />
+</shape>

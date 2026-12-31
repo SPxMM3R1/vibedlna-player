@@ -44,6 +44,61 @@ final class PlaybackUiFormatter {
         return "◀ ▶ 10 s · ▲ Audio y subtítulos · OK " + (playing ? "Pausa" : "Reproducir");
     }
 
+    /** Etiqueta del OK del OSD según el estado: «Pausa» mientras corre, «Reproducir» en pausa. */
+    static String playPauseLabel(boolean playing) {
+        return playing ? "Pausa" : "Reproducir";
+    }
+
+    /** Contexto del OSD: «servidor / carpeta», sin tramos vacíos. */
+    static String contextLine(String server, String folder) {
+        return DlnaMediaFormat.join(java.util.Arrays.asList(
+                server == null ? "" : server.trim(),
+                folder == null ? "" : folder.trim()
+        ), " / ");
+    }
+
+    /** «Quedan 44 min» a partir de posición y duración; vacío si no hay duración conocida. */
+    static String remainingLine(long positionMs, long durationMs) {
+        if (durationMs <= 0L) return "";
+        long shown = Math.min(Math.max(0L, positionMs), durationMs);
+        return "Quedan " + DlnaMediaFormat.remaining(durationMs - shown);
+    }
+
+    /** Recuento de pistas de una columna: «3 pistas», «1 pista». */
+    static String trackCountLabel(int count) {
+        return count + (count == 1 ? " pista" : " pistas");
+    }
+
+    /** Nombre de una pista de audio: «Original», «Español»… (sin códec ni canales). */
+    static String audioTrackName(String language) {
+        return audioLanguage(language);
+    }
+
+    /** Detalle de una pista de audio: «E-AC-3 · 5.1», «AAC · Estéreo» o solo lo que exista. */
+    static String audioTrackDetail(String codec, int channels) {
+        java.util.List<String> parts = new java.util.ArrayList<>();
+        if (codec != null && !codec.isEmpty() && !"—".equals(codec)) parts.add(codec);
+        parts.add(audioChannels(channels));
+        return DlnaMediaFormat.join(parts, " · ");
+    }
+
+    /**
+     * Nombre de una pista de subtítulos: el idioma en español; si no viene, «Pista N»
+     * (N es la posición de la pista en el contenedor, empezando en 1).
+     */
+    static String subtitleTrackName(String language, int index) {
+        if (language == null) return "Pista " + (index + 1);
+        String value = language.trim();
+        if (value.isEmpty() || "und".equalsIgnoreCase(value)) return "Pista " + (index + 1);
+        return languageName(value);
+    }
+
+    /** Detalle de una pista de subtítulos: el códec («PGS») o «Subtítulo» si no se conoce. */
+    static String subtitleTrackDetail(String codec) {
+        if (codec == null || codec.isEmpty() || "—".equals(codec)) return "Subtítulo";
+        return codec;
+    }
+
     /** «Desde VibeDLNA Prueba · 192.168.3.4»; vacío si no hay ni servidor ni host. */
     static String fromLine(String server, String host) {
         String source = DlnaMediaFormat.join(java.util.Arrays.asList(server, host), " · ");
@@ -129,19 +184,22 @@ final class PlaybackUiFormatter {
     static String playbackErrorMessage(String errorCodeName, int httpStatus) {
         String code = errorCodeName == null ? "" : errorCodeName.replace("ERROR_CODE_", "");
         if (httpStatus == 404 || "IO_FILE_NOT_FOUND".equals(code)) {
-            return "El archivo ya no está en el PC";
+            return "El archivo ya no está en el PC.";
+        }
+        if (httpStatus == 401 || httpStatus == 403) {
+            return "El PC no permite abrir este archivo.";
         }
         if (code.startsWith("IO_") || code.startsWith("NETWORK_CONNECTION_")
                 || "BAD_HTTP_STATUS".equals(code)) {
-            return "No se pudo conectar con el PC";
+            return "No se pudo conectar con el PC.";
         }
         if (code.startsWith("PARSING_")) {
-            return "Este archivo está dañado o incompleto";
+            return "Este archivo está dañado o incompleto.";
         }
         if (code.startsWith("DECODER_") || code.startsWith("DECODING_")) {
-            return "La TV no puede reproducir este formato";
+            return "La TV no puede reproducir este formato.";
         }
-        return "No se pudo reproducir este video";
+        return "No se pudo reproducir este video.";
     }
 
     static String friendlyCodec(String mimeType, String codecs) {

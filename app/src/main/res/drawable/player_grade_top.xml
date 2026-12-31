@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Velo de la sala: oscuro arriba (cabecera) y abajo (OSD). El centro queda limpio. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="#00040605"
+        android:startColor="#BD040605"
+        android:type="linear" />
+</shape>
